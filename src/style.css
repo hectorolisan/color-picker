@@ -8,7 +8,7 @@
   --muted: var(--color-neutral-100);
   --muted-foreground: var(--color-neutral-500);
   --border: var(--color-neutral-200);
-  --primary: var(--color-teal-700);
+  --primary: #333b4b;
   --primary-foreground: var(--color-white);
 }
 
@@ -21,8 +21,6 @@
     --muted: var(--color-neutral-800);
     --muted-foreground: var(--color-neutral-400);
     --border: rgb(255 255 255 / 0.1);
-    --primary: var(--color-teal-500);
-    --primary-foreground: var(--color-teal-950);
   }
 }
 
@@ -49,12 +47,41 @@
     cursor: pointer;
   }
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-primary;
+    @apply outline-2 outline-offset-2 outline-foreground;
   }
   body {
-    @apply bg-background font-sans text-foreground antialiased;
+    @apply bg-background text-foreground antialiased;
   }
   h1 {
     @apply font-heading leading-[1.1] font-extrabold tracking-[-0.01em];
+  }
+}
+
+/* unlayered: Chrome sets its own body font on extension pages, which beats any layer */
+body {
+  @apply font-sans;
+}
+
+/* customizable select; older browsers fall back to the native one */
+@utility format-select {
+  @apply rounded-md px-2 py-1.5 text-xs font-medium transition-colors hover:bg-muted;
+
+  &,
+  &::picker(select) {
+    appearance: base-select;
+  }
+  &::picker(select) {
+    @apply rounded-xl border border-border bg-card p-1 text-foreground shadow-lg;
+  }
+  & option {
+    @apply flex items-center gap-6 rounded-lg px-3 py-1;
+  }
+  & option:is(:hover, :focus-visible, :checked) {
+    @apply bg-muted;
+  }
+  & option::checkmark {
+    order: 1;
+    margin-left: auto;
+    content: "✓";
   }
 }

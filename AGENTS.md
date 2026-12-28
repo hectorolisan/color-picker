@@ -27,13 +27,20 @@ Release: bump `version` in `public/manifest.json` (its only home, `package.json`
 
 ## Architecture
 
-`index.html` is the popup and holds all the markup, credits included.
+`index.html` is the popup and holds all the markup, credits included. `src/main.ts` calls `initPopup()`
+(`src/popup.ts`), which wires it by id; `src/color.ts` does the conversions.
 
+- **Hex is the only stored color**: the EyeDropper returns sRGB hex, and `formatColor()` derives every other format from
+  it. To add a format: `FORMATS`, `formatters` and an `<option>` in `index.html`.
+- **Storage**: `localStorage` keeps `color` and `format`. Values are validated on read (`isHex`, `isFormat`).
+- **Popup tests** load the real `index.html` with `?raw`, so ids and markup are covered too. The EyeDropper is mocked: a
+  real pick has to be tried by hand, with the browser in the foreground.
+- **Body font**: Chrome injects its own unlayered `body` font on extension pages, so ours is set outside `@layer`.
 - **No permissions**: the manifest asks for none and `src/manifest.test.ts` enforces it.
 - **CSP**: `public/manifest.json` only allows the extension's own files. No inline scripts or styles, no `data:` URLs
   (hence `assetsInlineLimit: 0`) and no network. A new asset type may need its own directive.
 - **Icons**: PNG only. Chrome does not accept SVG or WebP as extension icons.
-- **Design tokens**: same system as `analytics-dashboard`, in `src/style.css`. Light/dark follows
+- **Design tokens**: same system as `analytics-dashboard` with `#333b4b` as primary, in `src/style.css`. Light/dark follows
   `prefers-color-scheme`. Use the tokens, not hardcoded colors.
 
 ## Conventions

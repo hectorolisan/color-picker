@@ -7,16 +7,65 @@
     <title>Color Picker</title>
     <script type="module" src="/src/main.ts"></script>
   </head>
-  <body class="flex w-80 flex-col gap-4 p-4">
+  <body class="flex w-80 flex-col gap-2 p-3">
     <header class="flex items-center gap-2">
       <img src="/icons/48.png" alt="" width="24" height="24" />
-      <h1 class="text-lg">Color Picker</h1>
+      <h1 class="flex-1 text-base">Color Picker</h1>
+      <button
+        id="pick"
+        type="button"
+        class="rounded-md bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-60"
+      >
+        Elegir color
+      </button>
     </header>
 
-    <main class="flex flex-col gap-3"></main>
+    <main class="flex flex-col gap-1">
+      <section
+        id="result"
+        aria-label="Color elegido"
+        class="overflow-hidden rounded-xl border bg-card shadow-xs"
+        hidden
+      >
+        <div id="swatch" class="h-20 border-b"></div>
+        <div class="flex items-center gap-1 p-1.5">
+          <select id="format" aria-label="Formato" class="format-select">
+            <option value="hex">Hex</option>
+            <option value="rgb">RGB</option>
+            <option value="hsl">HSL</option>
+            <option value="hsv">HSV</option>
+            <option value="oklch">OKLCH</option>
+          </select>
+          <output id="value" class="min-w-0 flex-1 text-center font-mono text-[11px] select-all"></output>
+          <button
+            id="copy"
+            type="button"
+            aria-label="Copiar"
+            title="Copiar"
+            class="rounded-md p-2 transition-colors hover:bg-muted"
+          >
+            <svg
+              class="size-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+              <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <p id="status" role="status" class="min-h-4 text-center text-xs text-muted-foreground"></p>
+    </main>
 
     <footer
-      class="flex flex-wrap items-center justify-center gap-1.5 font-mono text-[11px] tracking-widest text-muted-foreground"
+      class="flex flex-wrap items-center justify-center gap-1.5 border-t pt-2 font-mono text-[10px] text-muted-foreground"
     >
       <svg width="13" height="12" viewBox="0 0 13 12" aria-hidden="true" class="shrink-0">
         <clipPath id="heart-canarias">
