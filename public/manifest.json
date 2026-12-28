@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Color Picker",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Captura cualquier color de la pantalla, dentro o fuera del navegador, y cópialo en Hex, RGB, HSL, HSV u OKLCH.",
   "homepage_url": "https://github.com/hectorolisan/color-picker",
   "minimum_chrome_version": "111",
