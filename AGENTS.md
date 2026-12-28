@@ -40,7 +40,7 @@ Release: bump `version` in `public/manifest.json` (its only home, `package.json`
 - **CSP**: `public/manifest.json` only allows the extension's own files. No inline scripts or styles, no `data:` URLs
   (hence `assetsInlineLimit: 0`) and no network. A new asset type may need its own directive.
 - **Icons**: PNG only. Chrome does not accept SVG or WebP as extension icons.
-- **Design tokens**: same system as `analytics-dashboard`, in `src/style.css`. Light/dark follows
+- **Design tokens**: same system as `analytics-dashboard` with `#333b4b` as primary, in `src/style.css`. Light/dark follows
   `prefers-color-scheme`. Use the tokens, not hardcoded colors.
 
 ## Conventions
